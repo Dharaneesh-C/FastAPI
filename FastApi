@@ -1,0 +1,232 @@
+Day 1: Setup + First API ✅
+🎯 Goal:
+
+Install FastAPI and run your first API.
+
+✅ Install
+pip install fastapi uvicorn
+
+✅ Create file: main.py
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "FastAPI is working!"}
+
+✅ Run server
+uvicorn main:app --reload
+
+
+✅ Open:
+📌 http://127.0.0.1:8000/docs
+
+✅ Task:
+✔ Create 3 GET routes:
+
+/about
+
+/contact
+
+/hello
+
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def home():
+    return {"message": "FastAPI is working!"}
+@app.get("/about")
+def about():
+    return {"message": "FastAPI is working!"}
+@app.get("/contact")
+def contact():
+    return {"message": "FastAPI is working!"}
+@app.get("/hello")
+def hello():
+    return {"message": "FastAPI is working!"}
+
+
+
+✅ Day 2: GET, POST + Query Params ✅
+🎯 Goal:
+
+Learn GET and POST method + query params
+
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/items")
+def get_items():
+    return {"items": ["pen", "book", "laptop"]}
+
+@app.get("/search")
+def search_item(name: str):
+    return {"search": name}
+
+
+✅ Try:
+/search?name=mobile
+
+✅ Task:
+✔ Create:
+
+/add?a=10&b=20 → return sum
+Code:
+from fastapi import FastAPI
+app = FastAPI()
+@app.get("/add")
+def get_add():
+    a = 10
+    b = 10
+    return {"a": a, "b": b, "result": a + b}
+
+✅ Day 3: Path Params + JSON Body ✅
+🎯 Goal:
+
+Use path parameter + body request
+from fastapi import FastAPI
+from pydantic import BaseModel
+app = FastAPI()
+class User(BaseModel):
+    name: str
+    age: int
+@app.get("/user/{id}")
+def get_user(id: int):
+    return {"user_id": id}
+@app.post("/create-user")
+def create_user(user: User):
+    return {"message": "User created", "data": user}
+
+
+✅ Task:
+✔ Create a Product model:
+
+name
+
+price
+
+quantity
+Code:
+from fastapi import FastAPI
+from pydantic import BaseModel
+app = FastAPI()
+class Item(BaseModel):
+    name: str
+    price: int
+    quantity: int
+@app.post("/items/")
+def create_item(item: Item):
+    total_cost = item.price * item.quantity
+    return {
+        "name": item.name,
+        "total_cost": total_cost
+    }
+
+✅ Day 4: CRUD using List (Simple Database) ✅
+🎯 Goal:
+
+Create full CRUD without real DB (use list)
+
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Student(BaseModel):
+    name: str
+    dept: str
+
+students = []
+
+@app.post("/students")
+def add_student(student: Student):
+    students.append(student)
+    return {"message": "Student added"}
+
+@app.get("/students")
+def get_students():
+    return students
+
+
+✅ Task:
+✔ Add:
+
+DELETE student by index
+
+UPDATE student by index
+Code:
+from fastapi import FastAPI
+from pydantic import BaseModel
+app = FastAPI()
+class Student(BaseModel):
+    name: str
+    dept: str
+students = []
+@app.post("/students")
+def add_student(student: Student):
+    students.append(student)
+    return {"message": "Student added"}
+@app.get("/students")
+def get_students():
+    return students
+
+✅ Day 5: Connect MongoDB (Real DB) ✅
+🎯 Goal:
+
+Store data in MongoDB using motor
+
+✅ Install
+
+pip install motor
+
+
+✅ MongoDB Connection:
+
+from motor.motor_asyncio import AsyncIOMotorClient
+
+client = AsyncIOMotorClient("mongodb://localhost:27017")
+db = client["fastapi_db"]
+collection = db["students"]
+
+
+✅ Task:
+✔ Insert one student into MongoDB
+✔ Fetch all students
+
+✅ Day 6: Authentication (JWT Login) ✅
+🎯 Goal:
+
+Create login API using token system
+
+✅ Install
+
+pip install python-jose passlib[bcrypt]
+
+
+✅ Task:
+✔ Create:
+
+Register API
+
+Login API
+
+Return token
+
+(I will give full code if you want ✅)
+
+✅ Day 7: Mini Project (Student Management System API) ✅
+🎯 Goal:
+
+Make a complete backend project
+
+✅ Features:
+✅ Register/Login (JWT)
+✅ Add student
+✅ Update student
+✅ Delete student
+✅ View all students
+✅ Protect routes (only admin can do)
